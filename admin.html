@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Tolaagram Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
+<style>
+:root { --bg:#f7f6f2; --card:#fff; --ink:#111; --ink2:#3a3a3a; --muted:#7a7a74; --line:rgba(17,17,17,.1); --line2:rgba(17,17,17,.25); --yellow:#f5c518; --green:#25D366; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Archivo','Helvetica Neue',Arial,sans-serif; font-size:14px; line-height:1.5; }
+button, input { font:inherit; color:inherit; }
+.wrap { max-width:1200px; margin:0 auto; padding:28px clamp(16px,4vw,48px) 80px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; }
+.mark { font-weight:700; letter-spacing:.08em; }
+.mark sup { color:#b08900; font-size:8px; }
+h1 { margin:0; font-size:clamp(26px,4vw,40px); font-weight:700; letter-spacing:-.03em; font-variation-settings:'wdth' 110; }
+.sub { color:var(--muted); margin:4px 0 0; }
+.btn { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:#fff; font-size:12px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; text-decoration:none; white-space:nowrap; }
+.btn.ghost { background:transparent; color:var(--ink); border-color:var(--line2); }
+.btn.wa { background:var(--green); border-color:var(--green); color:#fff; height:34px; padding:0 12px; font-size:11px; }
+.btn:hover { opacity:.88; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:24px; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:18px 20px; }
+.stat b { display:block; font-size:34px; font-weight:700; letter-spacing:-.03em; line-height:1; }
+.stat span { color:var(--muted); font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+.stat-value { position:relative; padding-right:56px; }
+.eye { position:absolute; top:14px; right:14px; width:36px; height:36px; border:1px solid var(--line2); border-radius:50%; background:#fff; cursor:pointer; display:grid; place-items:center; color:var(--ink); padding:0; }
+.eye:hover { border-color:var(--ink); }
+.eye .eye-closed { display:none; }
+body.value-hidden .eye .eye-open { display:none; }
+body.value-hidden .eye .eye-closed { display:block; }
+.bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+.search { flex:1; min-width:220px; height:40px; padding:0 14px; border:1px solid var(--line2); border-radius:999px; background:#fff; outline:0; }
+.search:focus { border-color:var(--ink); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:600; background:#fbfaf7; }
+tr:last-child td { border-bottom:0; }
+td.n { font-weight:600; white-space:nowrap; }
+td.d { color:var(--muted); white-space:nowrap; }
+td.items { max-width:360px; }
+td.total { font-weight:700; white-space:nowrap; }
+.empty { padding:60px 20px; text-align:center; color:var(--muted); }
+.gate { max-width:420px; margin:12vh auto 0; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:32px; }
+.gate h2 { margin:0 0 6px; font-size:24px; letter-spacing:-.02em; }
+.gate p { margin:0 0 18px; color:var(--muted); }
+.gate input { width:100%; height:46px; padding:0 14px; border:1px solid var(--line2); border-radius:8px; margin-bottom:12px; outline:0; }
+.gate input:focus { border-color:var(--ink); }
+.err { color:#c0392b; font-size:13px; min-height:18px; margin:0 0 8px; }
+.setup { background:#fff8dc; border:1px solid #f1d98a; border-radius:8px; padding:14px 16px; margin-bottom:20px; font-size:13px; }
+code { background:#eee; padding:1px 5px; border-radius:4px; font-size:12px; }
+.months-card { margin-bottom:24px; }
+.months-head { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px 6px; }
+.months-head h2 { margin:0; font-size:20px; font-weight:700; letter-spacing:-.02em; }
+.months tr.m { cursor:pointer; }
+.months tr.m:hover td { background:#fbfaf7; }
+.months tr.m.is-active td { background:#fff8dc; }
+.months td.mn { font-weight:600; white-space:nowrap; }
+.months td.mv { font-weight:700; white-space:nowrap; }
+.mbar { height:8px; background:var(--line); border-radius:999px; overflow:hidden; min-width:120px; }
+.mbar i { display:block; height:100%; background:var(--ink); border-radius:999px; }
+.months tr.m.is-active .mbar i { background:var(--yellow); }
+@media (max-width:760px) { th:nth-child(5), td:nth-child(5), th:nth-child(6), td:nth-child(6) { display:none; } header { flex-direction:column; align-items:flex-start; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="mark">TOLAAGRAM<sup>®</sup> <span style="color:var(--muted);font-weight:400;letter-spacing:0"> / Admin</span></div>
+      <h1>Leads</h1>
+      <p class="sub">Everyone who filled the order form and clicked "Place order on WhatsApp".</p>
+    </div>
+    <div style="display:flex;gap:8px" id="actions" hidden>
+      <button type="button" class="btn ghost" id="refresh">Refresh</button>
+      <button type="button" class="btn ghost" id="export">Download CSV</button>
+      <button type="button" class="btn ghost" id="logout">Log out</button>
+    </div>
+  </header>
+
+  <div id="setup" class="setup" hidden>
+    This page is not connected yet. Open admin.html in a text editor and put your Apps Script web app URL in <code>ENDPOINT</code> (see ADMIN-SETUP.md).
+  </div>
+
+  <div class="gate" id="gate">
+    <h2>Admin access</h2>
+    <p>Enter the admin key you set in the Apps Script.</p>
+    <input type="password" id="key" placeholder="Admin key" autocomplete="current-password" />
+    <p class="err" id="gate-err"></p>
+    <button type="button" class="btn" id="enter">Open dashboard</button>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>Total leads</span></div>
+      <div class="stat"><b id="s-today">0</b><span>Today</span></div>
+      <div class="stat"><b id="s-week">0</b><span>Last 7 days</span></div>
+      <div class="stat stat-value"><b id="s-value">₦0</b><span>Total order value</span>
+        <button type="button" class="eye" id="eye" aria-label="Hide or show order value" title="Hide or show">
+          <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a3 3 0 0 0 4.2 4.2"/><path d="M9.9 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.8 8.6 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1"/></svg>
+        </button></div>
+    </div>
+    <div class="card months-card">
+      <div class="months-head">
+        <div>
+          <h2>Month by month</h2>
+          <p class="sub">Click a month to see only its leads. Click again to clear.</p>
+        </div>
+        <button type="button" class="btn ghost" id="month-clear" hidden>Show all months</button>
+      </div>
+      <div style="overflow:auto">
+        <table class="months">
+          <thead><tr><th>Month</th><th>Leads</th><th>Pieces</th><th>Order value</th><th style="width:40%"></th></tr></thead>
+          <tbody id="month-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bar">
+      <input class="search" id="q" placeholder="Search name, phone, location, item" />
+      <span id="count" style="color:var(--muted)"></span>
+    </div>
+    <div class="card">
+      <div style="overflow:auto">
+        <table>
+          <thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Location</th><th>Items</th><th>Total</th><th>Note</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden>No leads yet. They will show here as soon as someone places an order.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== SETTINGS ===== */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxQ-PKEY_bVobRqlI8nGJNexJfNQvDFxscCaywRpbsxIPlAf0SjRih9bvYlJjxsO_GT/exec';   // paste your Apps Script web app URL here, e.g. 'https://script.google.com/macros/s/AKfy.../exec'
+/* ==================== */
+
+const $ = (s) => document.querySelector(s);
+const fmt = new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 });
+let leads = [];
+let key = sessionStorage.getItem('tg-admin-key') || '';
+
+if (!ENDPOINT) { $('#setup').hidden = false; }
+
+function waLink(phone) {
+  let p = String(phone || '').replace(/\D/g, '');
+  if (p.startsWith('0')) p = '234' + p.slice(1);
+  if (p.length === 10) p = '234' + p;
+  return 'https://wa.me/' + p;
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function fmtDate(iso) { const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleString('en-NG', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+
+async function load() {
+  if (!ENDPOINT) return;
+  $('#gate-err').textContent = '';
+  const btn = $('#enter'); btn.disabled = true; btn.textContent = 'Loading';
+  try {
+    const r = await fetch(ENDPOINT + '?key=' + encodeURIComponent(key), { cache: 'no-store' });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Could not load');
+    leads = j.leads || [];
+    sessionStorage.setItem('tg-admin-key', key);
+    $('#gate').hidden = true; $('#dash').hidden = false; $('#actions').hidden = false;
+    render();
+  } catch (e) {
+    $('#gate-err').textContent = /Wrong key/.test(e.message) ? 'Wrong admin key.' : 'Could not reach the sheet. Check the ENDPOINT and that the script is deployed to "Anyone".';
+    sessionStorage.removeItem('tg-admin-key');
+  } finally { btn.disabled = false; btn.textContent = 'Open dashboard'; }
+}
+
+let activeMonth = '';
+function monthKey(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function monthLabel(key) { const [y, m] = key.split('-'); return new Date(+y, +m - 1, 1).toLocaleString('en-NG', { month: 'long', year: 'numeric' }); }
+
+function renderMonths() {
+  const groups = {};
+  leads.forEach((l) => {
+    const k = monthKey(l.date); if (!k) return;
+    const g = groups[k] || (groups[k] = { leads: 0, pieces: 0, value: 0 });
+    g.leads += 1; g.pieces += Number(l.count) || 0; g.value += Number(l.subtotal) || 0;
+  });
+  const keys = Object.keys(groups).sort().reverse();
+  const max = Math.max(1, ...keys.map((k) => groups[k].leads));
+  $('#month-rows').innerHTML = keys.length ? keys.map((k) => `<tr class="m${k === activeMonth ? ' is-active' : ''}" data-month="${k}">
+    <td class="mn">${monthLabel(k)}</td>
+    <td class="mv">${groups[k].leads}</td>
+    <td>${groups[k].pieces}</td>
+    <td class="mv">₦${fmt.format(groups[k].value)}</td>
+    <td><div class="mbar"><i style="width:${Math.round(groups[k].leads / max * 100)}%"></i></div></td>
+  </tr>`).join('') : '<tr><td colspan="5" style="color:var(--muted)">No leads yet.</td></tr>';
+  $('#month-clear').hidden = !activeMonth;
+  document.querySelectorAll('#month-rows tr.m').forEach((tr) => tr.addEventListener('click', () => {
+    activeMonth = activeMonth === tr.dataset.month ? '' : tr.dataset.month;
+    render();
+  }));
+}
+
+let totalValue = 0;
+let valueHidden = false;
+try { valueHidden = localStorage.getItem('tg-hide-value') === '1'; } catch (e) {}
+function showValue() {
+  document.body.classList.toggle('value-hidden', valueHidden);
+  $('#s-value').textContent = valueHidden ? '₦ ••••••' : '₦' + fmt.format(totalValue);
+}
+$('#eye').addEventListener('click', () => {
+  valueHidden = !valueHidden;
+  try { localStorage.setItem('tg-hide-value', valueHidden ? '1' : '0'); } catch (e) {}
+  showValue();
+});
+
+function render() {
+  const q = $('#q').value.trim().toLowerCase();
+  const now = Date.now();
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  $('#s-total').textContent = leads.length;
+  $('#s-today').textContent = leads.filter((l) => new Date(l.date) >= today).length;
+  $('#s-week').textContent = leads.filter((l) => now - new Date(l.date) < 7 * 864e5).length;
+  totalValue = leads.reduce((n, l) => n + (l.subtotal || 0), 0);
+  showValue();
+  renderMonths();
+  let list = activeMonth ? leads.filter((l) => monthKey(l.date) === activeMonth) : leads;
+  if (q) list = list.filter((l) => [l.name, l.phone, l.location, l.items, l.note].join(' ').toLowerCase().includes(q));
+  $('#count').textContent = `${list.length} of ${leads.length}` + (activeMonth ? ` (${monthLabel(activeMonth)})` : '');
+  $('#empty').hidden = list.length > 0;
+  $('#rows').innerHTML = list.map((l) => `<tr>
+    <td class="d">${fmtDate(l.date)}</td>
+    <td class="n">${esc(l.name)}</td>
+    <td><a href="tel:${esc(l.phone)}" style="color:inherit">${esc(l.phone)}</a></td>
+    <td>${esc(l.location) || '<span style="color:var(--muted)">To confirm</span>'}</td>
+    <td class="items">${esc(l.items)}</td>
+    <td class="total">₦${fmt.format(l.subtotal || 0)}</td>
+    <td>${esc(l.note)}</td>
+    <td><a class="btn wa" target="_blank" rel="noopener" href="${waLink(l.phone)}?text=${encodeURIComponent('Hello ' + (l.name || '').split(' ')[0] + ', this is Tolaagram. About your order: ' + l.items)}">WhatsApp</a></td>
+  </tr>`).join('');
+}
+
+function exportCsv() {
+  const head = ['Date', 'Name', 'Phone', 'Location', 'Items', 'Subtotal', 'Note'];
+  const rows = leads.map((l) => [l.date, l.name, l.phone, l.location, l.items, l.subtotal, l.note].map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(','));
+  const blob = new Blob([head.join(',') + '\n' + rows.join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tolaagram-leads.csv'; a.click();
+}
+
+$('#enter').addEventListener('click', () => { key = $('#key').value.trim(); if (key) load(); });
+$('#key').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#enter').click(); });
+$('#refresh').addEventListener('click', load);
+$('#export').addEventListener('click', exportCsv);
+$('#logout').addEventListener('click', () => { sessionStorage.removeItem('tg-admin-key'); location.reload(); });
+$('#q').addEventListener('input', render);
+$('#month-clear').addEventListener('click', () => { activeMonth = ''; render(); });
+if (key && ENDPOINT) load();
+</script>
+</body>
+</html>

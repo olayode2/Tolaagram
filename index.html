@@ -1805,6 +1805,11 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
 
 /* hero stays a dark photo with white type */
 .hero { color: #fff; background: #141414; }
+.hero-logo { margin: 0 0 20px; line-height: 0; }
+.hero-logo img { width: clamp(150px, 42vw, 280px); height: auto; border-radius: 50%; animation: logo-spin 10s linear infinite; }
+@keyframes logo-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-logo img { animation: none; } }
+.hero .hero-city { font-weight: 700; color: #fff; font-size: 14px; letter-spacing: 0.22em; opacity: 1; }
 .hero-title em { color: var(--gold); }
 .hero-sub { color: rgba(255, 255, 255, 0.85); }
 .hero .btn-outline { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
@@ -1972,9 +1977,6 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
 
   <header class="nav" id="nav">
     <a class="wordmark" href="#top" aria-label="Tolaagram home">TOLAAGRAM<sup>®</sup></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#collection">Collection</a>
-    </nav>
     <button type="button" class="bag-btn" id="open-bag" aria-label="Open bag" data-cta-id="open-bag">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       <span class="bag-btn-label">Bag</span>
@@ -1987,13 +1989,9 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-cue" aria-hidden="true">Scroll <span></span></div>
       <div class="hero-inner">
-        <p class="eyebrow hero-eyebrow"><span data-site="city"></span> <span aria-hidden="true">·</span> First drop</p>
-        <h1 class="hero-title">
-          <span class="hero-line">God of</span>
-          <span class="hero-line"><em>Hustle.</em></span>
-        </h1>
+        <h1 class="hero-logo"><img src="images/logo.png" alt="Tolaagram" width="512" height="512" fetchpriority="high" /></h1>
+        <p class="eyebrow hero-eyebrow hero-city"><span data-site="city"></span></p>
         <div class="hero-foot">
-          <p class="hero-sub">The uniform for the ones<br />who refuse to wait.</p>
           <a href="#collection" class="btn btn-outline hero-cta" data-cta-id="hero-shop"><span>Shop the collection</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
         </div>
       </div>
@@ -2004,10 +2002,8 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
     <section class="collection" id="collection">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">Drop 001</p>
           <h2 class="display">The <em>collection.</em></h2>
         </div>
-        <p class="section-meta"><span id="piece-count"></span> pieces <span aria-hidden="true">/</span> Tap a piece to choose colour and size</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
       <div class="grid" id="grid"></div>
@@ -2307,7 +2303,7 @@ document.querySelectorAll('[data-site]').forEach((el) => (el.textContent = site[
 if ($('#wa-link')) $('#wa-link').href =`https://wa.me/${site.whatsapp}`;
 $('#ig-link').href = site.instagram;
 $('#year').textContent = new Date().getFullYear();
-$('#piece-count').textContent = String(products.length).padStart(2, '0');
+if ($('#piece-count')) $('#piece-count').textContent =String(products.length).padStart(2, '0');
 
 /* ---- marquee ---- */
 const marqueeWords = [site.tagline, site.city, 'Built for the ones who refuse to wait', site.brand + '®'];

@@ -2094,6 +2094,14 @@ const site = {
 
 // Every colour has its own photos. Clicking that colour's circle shows those photos. `hex` is the colour of the circle.
 const products = [
+  { id: '36', name: "Outcast", category: "Tracksuits", price: 100000,
+    description: "Hooded windbreaker jacket and shorts with contrast piping and the crest on the chest and leg.",
+    colours: [
+      { name: "Black", hex: "#141414", images: ["products/windbreaker-black.jpg"] },
+      { name: "Orange", hex: "#f07a1a", images: ["products/windbreaker-orange.jpg"] },
+      { name: "Red", hex: "#d0141c", images: ["products/windbreaker-red.jpg"] },
+      { name: "Purple", hex: "#6a2cd6", images: ["products/windbreaker-purple.jpg"] },
+    ], sizes: ['S', 'M', 'L'] },
   { id: '01', name: "Skeleta", category: "Leather", price: 70000,
     description: "Black leather vest and shorts with white piping and the dancing skeleton.",
     colours: [
@@ -2118,14 +2126,6 @@ const products = [
       { name: "Purple", hex: "#5b2d8e", images: ["products/outlier-purple.jpg"] },
       { name: "Orange", hex: "#c4521f", images: ["products/outlier-orange.jpg"] },
     ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '36', name: "Outcast", category: "Tracksuits", price: 100000,
-    description: "Hooded windbreaker jacket and shorts with contrast piping and the crest on the chest and leg.",
-    colours: [
-      { name: "Black", hex: "#141414", images: ["products/windbreaker-black.jpg"] },
-      { name: "Orange", hex: "#f07a1a", images: ["products/windbreaker-orange.jpg"] },
-      { name: "Red", hex: "#d0141c", images: ["products/windbreaker-red.jpg"] },
-      { name: "Purple", hex: "#6a2cd6", images: ["products/windbreaker-purple.jpg"] },
-    ], sizes: ['S', 'M', 'L'] },
   { id: '05', name: "Invasion Tracksuit", category: "Tracksuits", price: 120000,
     description: "Technical zip tracksuit with contrast piping and the signature badge.",
     colours: [
@@ -2263,12 +2263,12 @@ const products = [
       { name: "Black", hex: "#141414", images: ["products/zip-shorts-black.jpg"] },
       { name: "Grey", hex: "#c4c4c4", images: ["products/zip-shorts-grey.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '33', name: "Noir Collection", category: "Sweats", price: 0,
+  { id: '33', name: "Noir Collection", category: "Sweats", price: 120000,
     description: "Black track jacket and trousers with red shoulder and side panels.",
     colours: [
       { name: "Black / Red", hex: "linear-gradient(135deg,#141414 50%,#d0141c 50%)", images: ["products/red-panel-track-black.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '34', name: "Washed Denim Cap", category: "Caps", price: 0,
+  { id: '34', name: "Washed Denim Cap", category: "Caps", price: 25000,
     description: "Washed denim military cap with the yellow crest patch.",
     colours: [
       { name: "Blue", hex: "#2f5fa8", images: ["products/denim-cap-blue.jpg"] },

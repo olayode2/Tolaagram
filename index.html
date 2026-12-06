@@ -1804,7 +1804,7 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
 .nav.is-scrolled .wordmark sup { color: #b08900; }
 
 /* hero stays a dark photo with white type */
-.hero { color: #fff; }
+.hero { color: #fff; background: #141414; }
 .hero-title em { color: var(--gold); }
 .hero-sub { color: rgba(255, 255, 255, 0.85); }
 .hero .btn-outline { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
@@ -1974,10 +1974,6 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
     <a class="wordmark" href="#top" aria-label="Tolaagram home">TOLAAGRAM<sup>®</sup></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#collection">Collection</a>
-      <a href="#about">About</a>
-      <a href="#story">Story</a>
-      <a href="#lookbook">Lookbook</a>
-      <a href="#contact">Contact</a>
     </nav>
     <button type="button" class="bag-btn" id="open-bag" aria-label="Open bag" data-cta-id="open-bag">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -1988,7 +1984,6 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
 
   <main>
     <section class="hero" id="hero">
-      <img src="images/hero.jpg" alt="Tolaagram white denim set worn on a Lagos basketball court" class="hero-img" fetchpriority="high" />
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-cue" aria-hidden="true">Scroll <span></span></div>
       <div class="hero-inner">
@@ -2006,14 +2001,6 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
 
     <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
-    <section class="statement" id="about">
-      <h2 class="statement-text" id="statement">Made in Lagos for the ones who build <em>something from nothing.</em></h2>
-      <div class="statement-foot reveal">
-        <p>Heavyweight fabrics, numbered drops and the crest on every piece. Each set is cut to be worn hard and still hold its shape.</p>
-        <a href="#collection" class="link-underline" data-cursor="link">See the drop <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-      </div>
-    </section>
-
     <section class="collection" id="collection">
       <div class="section-head reveal">
         <div>
@@ -2024,60 +2011,6 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
       <div class="grid" id="grid"></div>
-    </section>
-
-    <section class="story" id="story">
-      <div class="story-copy reveal">
-        <p class="eyebrow">Our point of view</p>
-        <h2 class="display">Move with <em>intention.</em></h2>
-        <p class="lede">Tolaagram is a Lagos-born uniform for ambition. Made for the early risers, the self-starters and anyone building something from nothing.</p>
-        <ul class="story-points">
-          <li><span>01</span> Cut for movement, finished for the room.</li>
-          <li><span>02</span> Heavyweight fabrics that hold their shape.</li>
-          <li><span>03</span> Small drops. Every piece numbered.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="rail" id="lookbook">
-      <div class="rail-head reveal">
-        <div>
-          <p class="eyebrow">The Lagos standard</p>
-          <h2 class="display">Every day is a <em>statement.</em></h2>
-        </div>
-        <p class="rail-hint">Swipe or drag to browse</p>
-      </div>
-      <div class="rail-track" id="rail"></div>
-      <div class="rail-progress" aria-hidden="true"><i id="rail-bar"></i></div>
-    </section>
-
-    <section class="worn" id="worn">
-      <div class="worn-head reveal">
-        <p class="eyebrow">Worn in Lagos</p>
-        <h2 class="display">On the people who hustle.</h2>
-      </div>
-      <div class="slides reveal" id="slides" aria-roledescription="carousel" aria-label="Worn in Lagos">
-        <div class="slides-track" id="slides-track">
-          <figure class="slide is-active"><img src="images/look1.jpg" alt="Orange Tolaagram jacket" /></figure>
-          <figure class="slide"><img src="images/look2.jpg" alt="Red and black Tolaagram tracksuit" loading="lazy" /></figure>
-          <figure class="slide"><img src="images/look3.jpg" alt="Orange Tolaagram vest" loading="lazy" /></figure>
-        </div>
-        <button type="button" class="slides-arrow slides-prev icon-btn" id="slides-prev" aria-label="Previous photo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
-        <button type="button" class="slides-arrow slides-next icon-btn" id="slides-next" aria-label="Next photo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
-        <div class="slides-dots" id="slides-dots" role="tablist"></div>
-      </div>
-    </section>
-
-    <section class="closing" id="contact">
-      <div class="closing-ghost" aria-hidden="true">TOLAAGRAM</div>
-      <div class="reveal">
-        <p class="eyebrow"><span data-site="brand"></span>® <span aria-hidden="true">·</span> <span data-site="tagline"></span></p>
-        <h2 class="closing-title">Stay <em>moving.</em></h2>
-        <div class="closing-actions">
-          <a href="#collection" class="btn btn-primary" data-cta-id="closing-shop"><span>Shop the collection</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-          <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-cta-id="closing-whatsapp"><span>Chat on WhatsApp</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-        </div>
-      </div>
     </section>
   </main>
 
@@ -2156,7 +2089,7 @@ const site = {
 
 // Every colour has its own photos. Clicking that colour's circle shows those photos. `hex` is the colour of the circle.
 const products = [
-  { id: '01', name: "Skeleta", category: "Sets", price: 70000,
+  { id: '01', name: "Skeleta", category: "Leather", price: 70000,
     description: "Black leather vest and shorts with white piping and the dancing skeleton.",
     colours: [
       { name: "Black", hex: "#141414", images: ["products/skeleta-black.jpg"] },
@@ -2206,7 +2139,7 @@ const products = [
       { name: "Maroon", hex: "#6e1a22", images: ["products/relic-maroon.jpg"] },
       { name: "Green", hex: "#1b6b3a", images: ["products/relic-green.jpg"] },
     ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '09', name: "Misfit", category: "Tracksuits", price: 120000,
+  { id: '09', name: "Misfit", category: "Sets", price: 120000,
     description: "Short-sleeve zip tracksuit in two-tone panels.",
     colours: [
       { name: "Maroon / Tan", hex: "linear-gradient(135deg,#6e1a22 50%,#d9b57c 50%)", images: ["products/misfit-maroon-tan.jpg"] },
@@ -2238,48 +2171,6 @@ const products = [
     colours: [
       { name: "Black", hex: "#141414", images: ["products/untamed-black.jpg"] },
       { name: "White", hex: "#f1f1f1", images: ["products/untamed-white.jpg"] },
-    ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '14', name: "Drifter Jacket", category: "Outerwear", price: 80000,
-    description: "Leather bomber with a shearling collar and snap pockets.",
-    colours: [
-      { name: "Black", hex: "#141414", images: ["products/drifter-black.jpg"] },
-      { name: "Brown", hex: "#7a4a2a", images: ["products/drifter-brown.jpg"] },
-    ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '15', name: "Frequency", category: "Sets", price: 100000,
-    description: "Heavyweight zip hoodie and sweatpants set.",
-    colours: [
-      { name: "Black", hex: "#141414", images: ["products/frequency-black.jpg", "products/frequency-black-2.jpg"] },
-      { name: "Grey", hex: "#9d9d9d", images: ["products/frequency-black.jpg", "products/frequency-black-2.jpg"] },
-    ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '16', name: "Renegade Leather Pant", category: "Leather", price: 60000,
-    description: "Straight-leg leather trousers with contrast stitching.",
-    colours: [
-      { name: "Brown", hex: "#5a2e1c", images: ["products/renegade-brown.jpg"] },
-      { name: "Black", hex: "#141414", images: ["products/renegade-black.jpg"] },
-    ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '17', name: "Forge Collection", category: "Outerwear", price: 80000,
-    description: "Wool work jacket with a corduroy collar and flap pockets.",
-    colours: [
-      { name: "Olive", hex: "#4a4a35", images: ["products/forge-olive.jpg"] },
-      { name: "Grey", hex: "#a9a9a9", images: ["products/forge-grey.jpg"] },
-      { name: "Charcoal", hex: "#3b3b3b", images: ["products/forge-charcoal.jpg"] },
-    ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '18', name: "Deadwood", category: "Outerwear", price: 80000,
-    description: "Cropped jacket with snap details and elasticated hem.",
-    colours: [
-      { name: "Black", hex: "#141414", images: ["products/deadwood-black.jpg"] },
-      { name: "Khaki", hex: "#a89a7c", images: ["products/deadwood-khaki.jpg"] },
-    ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '19', name: "Trailblazer", category: "Sweats", price: 40000,
-    description: "Oversized sweatshirt with a brown sherpa collar.",
-    colours: [
-      { name: "White", hex: "#f1f1f1", images: ["products/trailblazer-white.jpg"] },
-    ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '20', name: "Static", category: "Shirts", price: 50000,
-    description: "Waffle-texture overshirt with a chest pocket.",
-    colours: [
-      { name: "White", hex: "#f1f1f1", images: ["products/static-white.jpg"] },
-      { name: "Black", hex: "#141414", images: ["products/static-white.jpg"] },
     ], sizes: ['S', 'M', 'L', 'XL'] },
   { id: '21', name: "Onyx", category: "Sets", price: 120000,
     description: "Half-zip top and wide-leg trouser set with white stripes.",
@@ -2337,10 +2228,10 @@ const products = [
   { id: '30', name: "Fleece Zip Set", category: "Sweats", price: 0,
     description: "Cropped fleece zip hoodie and wide-leg sweatpants with the crest on the chest and thigh.",
     colours: [
+      { name: "Grey", hex: "#c4c4c4", images: ["products/fleece-zip-grey.jpg"] },
       { name: "Red", hex: "#c8161c", images: ["products/fleece-zip-red.jpg"] },
       { name: "Black", hex: "#141414", images: ["products/fleece-zip-black.jpg"] },
       { name: "Purple", hex: "#5b1fa8", images: ["products/fleece-zip-purple.jpg"] },
-      { name: "Grey", hex: "#c4c4c4", images: ["products/fleece-zip-grey.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
   { id: '31', name: "Tank Tops", category: "Tanks", price: 0,
     description: "Sleeveless tank with the crest on the chest. Plain or with contrast trim.",
@@ -2413,7 +2304,7 @@ const firstImg = (col) => img(col.images[0]);
 
 /* ---- site settings into the page ---- */
 document.querySelectorAll('[data-site]').forEach((el) => (el.textContent = site[el.dataset.site]));
-$('#wa-link').href = `https://wa.me/${site.whatsapp}`;
+if ($('#wa-link')) $('#wa-link').href =`https://wa.me/${site.whatsapp}`;
 $('#ig-link').href = site.instagram;
 $('#year').textContent = new Date().getFullYear();
 $('#piece-count').textContent = String(products.length).padStart(2, '0');
@@ -2661,7 +2552,7 @@ window.addEventListener('scroll', () => {
 
 /* hero parallax */
 const heroImg = $('.hero-img');
-if (!reduceMotion) {
+if (heroImg && !reduceMotion) {
   const onPar = () => { const y = window.scrollY; if (y < innerHeight * 1.2) heroImg.style.transform = `scale(1) translateY(${y * 0.22}px)`; };
   heroImg.addEventListener('animationend', () => { window.addEventListener('scroll', onPar, { passive: true }); onPar(); }, { once: true });
 }

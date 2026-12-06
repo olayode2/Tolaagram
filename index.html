@@ -1805,7 +1805,15 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
 
 /* hero stays a dark photo with white type */
 .hero { color: #fff; background: #141414; }
-.hero-logo { margin: 0 0 20px; line-height: 0; }
+.hero .hero-inner { justify-content: center; align-items: center; text-align: center; padding-top: 72px; padding-bottom: 72px; }
+.hero .hero-foot { justify-content: center; align-items: center; }
+.nav .wordmark { position: absolute; left: 50%; transform: translateX(-50%); }
+.hero-tagline { margin: 0 0 14px; color: rgba(255, 255, 255, 0.7); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
+.hero-logo { margin: 0 0 22px; line-height: 0; }
+/* product pop-up: keep photo clear of the thumbnails, tidy the quantity stepper */
+.modal-media:has(.thumbs:not(:empty)) .modal-img { padding-bottom: 100px; object-position: center top; }
+.stepper { overflow: hidden; }
+.stepper button { border-radius: 999px; background: transparent; }
 .hero-logo img { width: clamp(150px, 42vw, 280px); height: auto; border-radius: 50%; animation: logo-spin 10s linear infinite; }
 @keyframes logo-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .hero-logo img { animation: none; } }
@@ -1990,6 +1998,7 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
       <div class="hero-cue" aria-hidden="true">Scroll <span></span></div>
       <div class="hero-inner">
         <h1 class="hero-logo"><img src="images/logo.png" alt="Tolaagram" width="512" height="512" fetchpriority="high" /></h1>
+        <p class="hero-tagline">Clothing brand · founded in 2024</p>
         <p class="eyebrow hero-eyebrow hero-city"><span data-site="city"></span></p>
         <div class="hero-foot">
           <a href="#collection" class="btn btn-outline hero-cta" data-cta-id="hero-shop"><span>Shop the collection</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
@@ -2085,6 +2094,14 @@ const site = {
 
 // Every colour has its own photos. Clicking that colour's circle shows those photos. `hex` is the colour of the circle.
 const products = [
+  { id: '36', name: "Outcast", category: "Tracksuits", price: 100000,
+    description: "Hooded windbreaker jacket and shorts with contrast piping and the crest on the chest and leg.",
+    colours: [
+      { name: "Black", hex: "#141414", images: ["products/windbreaker-black.jpg"] },
+      { name: "Orange", hex: "#f07a1a", images: ["products/windbreaker-orange.jpg"] },
+      { name: "Red", hex: "#d0141c", images: ["products/windbreaker-red.jpg"] },
+      { name: "Purple", hex: "#6a2cd6", images: ["products/windbreaker-purple.jpg"] },
+    ], sizes: ['S', 'M', 'L'] },
   { id: '01', name: "Skeleta", category: "Leather", price: 70000,
     description: "Black leather vest and shorts with white piping and the dancing skeleton.",
     colours: [
@@ -2129,7 +2146,7 @@ const products = [
       { name: "Black", hex: "#141414", images: ["products/blackout-black.jpg"] },
       { name: "Navy", hex: "#1b2447", images: ["products/blackout-navy.jpg"] },
     ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '08', name: "Relic Collection", category: "Tracksuits", price: 120000,
+  { id: '08', name: "Relic Collection", category: "Sweats", price: 120000,
     description: "Colour-block tracksuit with a bold white chest band and side stripes.",
     colours: [
       { name: "Maroon", hex: "#6e1a22", images: ["products/relic-maroon.jpg"] },
@@ -2168,7 +2185,7 @@ const products = [
       { name: "Black", hex: "#141414", images: ["products/untamed-black.jpg"] },
       { name: "White", hex: "#f1f1f1", images: ["products/untamed-white.jpg"] },
     ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '21', name: "Onyx", category: "Sets", price: 120000,
+  { id: '21', name: "Onyx", category: "Sweats", price: 120000,
     description: "Half-zip top and wide-leg trouser set with white stripes.",
     colours: [
       { name: "Black / White", hex: "linear-gradient(135deg,#141414 50%,#f1f1f1 50%)", images: ["products/onyx-black-white.jpg"] },
@@ -2200,28 +2217,28 @@ const products = [
       { name: "White", hex: "#f1f1f1", images: ["products/monolith-white.jpg"] },
     ], sizes: ['S', 'M', 'L', 'XL'] },
   // ---- New collections (prices to be confirmed: 0 = placeholder) ----
-  { id: '26', name: "Neon Track Set", category: "Tracksuits", price: 0,
+  { id: '26', name: "Zyron", category: "Tracksuits", price: 120000,
     description: "Black track jacket and trousers with neon-yellow and orange stripe panels and the crest on the chest and thigh.",
     colours: [
       { name: "Black", hex: "#141414", images: ["products/neon-track-black.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '27', name: "Cream Navy Track Set", category: "Tracksuits", price: 0,
+  { id: '27', name: "Vyron Collection", category: "Tracksuits", price: 120000,
     description: "Cream track jacket and trousers with navy chevron and side panels.",
     colours: [
       { name: "Cream / Navy", hex: "linear-gradient(135deg,#ece8df 50%,#1f2f4d 50%)", images: ["products/cream-navy-track-cream.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '28', name: "Hoodie & Shorts Set", category: "Sets", price: 0,
+  { id: '28', name: "Monark", category: "Sweats", price: 80000,
     description: "Black hoodie with grey sleeves and hood, matching shorts with grey side panels.",
     colours: [
       { name: "Black / Grey", hex: "linear-gradient(135deg,#141414 50%,#8a8a8a 50%)", images: ["products/hoodie-shorts-black-grey.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '29', name: "Curve Track Set", category: "Tracksuits", price: 0,
+  { id: '29', name: "Prolific Edition", category: "Tracksuits", price: 120000,
     description: "Track jacket and trousers with sweeping white curve stripes and the crest on the chest and thigh.",
     colours: [
       { name: "Purple", hex: "#5b2d8e", images: ["products/curve-track-purple.jpg"] },
       { name: "Black", hex: "#141414", images: ["products/curve-track-black.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '30', name: "Fleece Zip Set", category: "Sweats", price: 0,
+  { id: '30', name: "Rogue Collection", category: "Sweats", price: 120000,
     description: "Cropped fleece zip hoodie and wide-leg sweatpants with the crest on the chest and thigh.",
     colours: [
       { name: "Grey", hex: "#c4c4c4", images: ["products/fleece-zip-grey.jpg"] },
@@ -2229,7 +2246,7 @@ const products = [
       { name: "Black", hex: "#141414", images: ["products/fleece-zip-black.jpg"] },
       { name: "Purple", hex: "#5b1fa8", images: ["products/fleece-zip-purple.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '31', name: "Tank Tops", category: "Tanks", price: 0,
+  { id: '31', name: "Tolaagram Exclusive Tank Top", category: "Tanks", price: 30000,
     description: "Sleeveless tank with the crest on the chest. Plain or with contrast trim.",
     colours: [
       { name: "Red", hex: "#e3141c", images: ["products/tank-red.jpg"] },
@@ -2238,7 +2255,7 @@ const products = [
       { name: "White", hex: "#f1f1f1", images: ["products/tank-white.jpg"] },
       { name: "Black / White Trim", hex: "linear-gradient(135deg,#141414 50%,#f1f1f1 50%)", images: ["products/tank-black-white.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '32', name: "Zip Jacket & Shorts Set", category: "Sets", price: 0,
+  { id: '32', name: "Rovik Collection", category: "Sweats", price: 80000,
     description: "Fleece zip-up jacket with kangaroo pocket and matching drawstring shorts.",
     colours: [
       { name: "Pink", hex: "#e879b0", images: ["products/zip-shorts-pink.jpg"] },
@@ -2246,12 +2263,12 @@ const products = [
       { name: "Black", hex: "#141414", images: ["products/zip-shorts-black.jpg"] },
       { name: "Grey", hex: "#c4c4c4", images: ["products/zip-shorts-grey.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '33', name: "Red Panel Track Set", category: "Tracksuits", price: 0,
+  { id: '33', name: "Noir Collection", category: "Sweats", price: 120000,
     description: "Black track jacket and trousers with red shoulder and side panels.",
     colours: [
       { name: "Black / Red", hex: "linear-gradient(135deg,#141414 50%,#d0141c 50%)", images: ["products/red-panel-track-black.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '34', name: "Washed Denim Cap", category: "Caps", price: 0,
+  { id: '34', name: "Washed Denim Cap", category: "Caps", price: 25000,
     description: "Washed denim military cap with the yellow crest patch.",
     colours: [
       { name: "Blue", hex: "#2f5fa8", images: ["products/denim-cap-blue.jpg"] },
@@ -2261,21 +2278,13 @@ const products = [
       { name: "Green", hex: "#2f6b5a", images: ["products/denim-cap-green.jpg"] },
       { name: "Cream", hex: "#e3e0d6", images: ["products/denim-cap-cream.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '35', name: "Embroidered Cap", category: "Caps", price: 0,
+  { id: '35', name: "Infantry Cap", category: "Caps", price: 25000,
     description: "Military cap with TOLAAGRAM embroidered across the front.",
     colours: [
       { name: "Black", hex: "#141414", images: ["products/embroidered-cap-black.jpg"] },
       { name: "Brown", hex: "#5a2e1c", images: ["products/embroidered-cap-brown.jpg"] },
       { name: "Olive", hex: "#3f5a2a", images: ["products/embroidered-cap-olive.jpg"] },
       { name: "Navy", hex: "#1b2447", images: ["products/embroidered-cap-navy.jpg"] },
-    ], sizes: ['S', 'M', 'L'] },
-  { id: '36', name: "Windbreaker Set", category: "Sets", price: 0,
-    description: "Hooded windbreaker jacket and shorts with contrast piping and the crest on the chest and leg.",
-    colours: [
-      { name: "Black", hex: "#141414", images: ["products/windbreaker-black.jpg"] },
-      { name: "Orange", hex: "#f07a1a", images: ["products/windbreaker-orange.jpg"] },
-      { name: "Red", hex: "#d0141c", images: ["products/windbreaker-red.jpg"] },
-      { name: "Purple", hex: "#6a2cd6", images: ["products/windbreaker-purple.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
 ];
 

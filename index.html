@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Tolaagram | God of Hustle</title>
+<title>Tolaagram | Clothing Brand from Lagos</title>
 <meta name="description" content="Tolaagram is a Lagos-born uniform for ambition. Shop the first drop." />
 <meta name="theme-color" content="#f7f6f2" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2022,7 +2022,7 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
 
   <footer class="footer">
     <a class="wordmark" href="#top">TOLAAGRAM<sup>®</sup></a>
-    <p class="footer-copy">Built for the ones who refuse to wait.</p>
+    <p class="footer-copy">Made in Lagos. Worn everywhere.</p>
     <div class="footer-links">
       <a id="ig-link" href="#" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg> Instagram</a>
     </div>
@@ -2083,7 +2083,7 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
    ================================================================== */
 const site = {
   "brand": "Tolaagram",
-  "tagline": "God of Hustle",
+  "tagline": "Made in Lagos",
   "city": "Lagos, Nigeria",
   "whatsapp": "2348026532794",
   "instagram": "https://instagram.com/tolaagram",
@@ -2337,7 +2337,7 @@ $('#year').textContent = new Date().getFullYear();
 if ($('#piece-count')) $('#piece-count').textContent =String(products.length).padStart(2, '0');
 
 /* ---- marquee ---- */
-const marqueeWords = [site.tagline, site.city, 'Built for the ones who refuse to wait', site.brand + '®'];
+const marqueeWords = [site.brand + '®', 'Est. 2024', site.city, 'Wear the crest', 'Heavyweight fabrics', 'Sets, tees and caps', 'Made in Lagos. Worn everywhere'];
 $('#marquee').innerHTML = [...marqueeWords, ...marqueeWords, ...marqueeWords].map((t) => `<span>${esc(t)} <i>✦</i></span>`).join('');
 
 /* ---- nav ---- */

@@ -2095,6 +2095,17 @@ const site = {
 
 // Every colour has its own photos. Clicking that colour's circle shows those photos. `hex` is the colour of the circle.
 const products = [
+  { id: '21', name: "Onyx", category: "Sweats", price: 120000,
+    description: "Half-zip top and wide-leg trouser set with white stripes.",
+    colours: [
+      { name: "Black / White", hex: "linear-gradient(135deg,#141414 50%,#f1f1f1 50%)", images: ["products/onyx-black-white.jpg"] },
+    ], sizes: ['S', 'M', 'L', 'XL'] },
+  { id: '29', name: "Prolific Edition", category: "Tracksuits", price: 120000,
+    description: "Track jacket and trousers with sweeping white curve stripes and the crest on the chest and thigh.",
+    colours: [
+      { name: "Purple", hex: "#5b2d8e", images: ["products/curve-track-purple.jpg"] },
+      { name: "Black", hex: "#141414", images: ["products/curve-track-black.jpg"] },
+    ], sizes: ['S', 'M', 'L'] },
   { id: '36', name: "Outcast", category: "Tracksuits", price: 100000,
     description: "Hooded windbreaker jacket and shorts with contrast piping and the crest on the chest and leg.",
     colours: [
@@ -2186,11 +2197,6 @@ const products = [
       { name: "Black", hex: "#141414", images: ["products/untamed-black.jpg"] },
       { name: "White", hex: "#f1f1f1", images: ["products/untamed-white.jpg"] },
     ], sizes: ['S', 'M', 'L', 'XL'] },
-  { id: '21', name: "Onyx", category: "Sweats", price: 120000,
-    description: "Half-zip top and wide-leg trouser set with white stripes.",
-    colours: [
-      { name: "Black / White", hex: "linear-gradient(135deg,#141414 50%,#f1f1f1 50%)", images: ["products/onyx-black-white.jpg"] },
-    ], sizes: ['S', 'M', 'L', 'XL'] },
   { id: '22', name: "Off Grid", category: "Sweats", price: 120000,
     description: "Plain heavyweight hoodie and jogger set.",
     colours: [
@@ -2232,12 +2238,6 @@ const products = [
     description: "Black hoodie with grey sleeves and hood, matching shorts with grey side panels.",
     colours: [
       { name: "Black / Grey", hex: "linear-gradient(135deg,#141414 50%,#8a8a8a 50%)", images: ["products/hoodie-shorts-black-grey.jpg"] },
-    ], sizes: ['S', 'M', 'L'] },
-  { id: '29', name: "Prolific Edition", category: "Tracksuits", price: 120000,
-    description: "Track jacket and trousers with sweeping white curve stripes and the crest on the chest and thigh.",
-    colours: [
-      { name: "Purple", hex: "#5b2d8e", images: ["products/curve-track-purple.jpg"] },
-      { name: "Black", hex: "#141414", images: ["products/curve-track-black.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
   { id: '30', name: "Rogue Collection", category: "Sweats", price: 120000,
     description: "Cropped fleece zip hoodie and wide-leg sweatpants with the crest on the chest and thigh.",

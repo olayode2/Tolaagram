@@ -1985,7 +1985,7 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
 <div class="site" id="top">
 
   <header class="nav" id="nav">
-    <a class="wordmark" href="#top" aria-label="Tolaagram home">TOLAAGRAM<sup>®</sup></a>
+    <a class="wordmark" href="#top" aria-label="Tolaagram home">TOLAAGRAM<sup>™</sup></a>
     <button type="button" class="bag-btn" id="open-bag" aria-label="Open bag" data-cta-id="open-bag">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       <span class="bag-btn-label">Bag</span>
@@ -2021,7 +2021,7 @@ em, .display em, .hero-title em, .closing-title em, .statement-text em {
   </main>
 
   <footer class="footer">
-    <a class="wordmark" href="#top">TOLAAGRAM<sup>®</sup></a>
+    <a class="wordmark" href="#top">TOLAAGRAM<sup>™</sup></a>
     <p class="footer-copy">Made in Lagos. Worn everywhere.</p>
     <div class="footer-links">
       <a id="ig-link" href="#" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg> Instagram</a>
@@ -2227,6 +2227,13 @@ const products = [
     colours: [
       { name: "Cream / Navy", hex: "linear-gradient(135deg,#ece8df 50%,#1f2f4d 50%)", images: ["products/cream-navy-track-cream.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
+  { id: '40', name: "Logo Branded Top", category: "Logo Tops", price: 30000,
+    description: "Oversized tee with the crest on the chest and a signature red neck label.",
+    colours: [
+      { name: "Black", hex: "#141414", images: ["products/logo-top-black.jpg"] },
+      { name: "White", hex: "#f1f1f1", images: ["products/logo-top-white.jpg"] },
+      { name: "Olive", hex: "#4a5a2a", images: ["products/logo-top-olive.jpg"] },
+    ], sizes: ['S', 'M', 'L'] },
   { id: '28', name: "Monark", category: "Sweats", price: 80000,
     description: "Black hoodie with grey sleeves and hood, matching shorts with grey side panels.",
     colours: [
@@ -2295,14 +2302,7 @@ const products = [
       { name: "White", hex: "#f1f1f1", images: ["products/inner-roundneck-white.jpg"] },
       { name: "Black", hex: "#141414", images: ["products/inner-roundneck-black.jpg"] },
     ], sizes: ['S', 'M', 'L'] },
-  { id: '40', name: "Logo Branded Top", category: "Logo Tops", price: 30000,
-    description: "Heavyweight oversized tee with the crest on the chest and a signature red neck label.",
-    colours: [
-      { name: "Black", hex: "#141414", images: ["products/logo-top-black.jpg"] },
-      { name: "White", hex: "#f1f1f1", images: ["products/logo-top-white.jpg"] },
-      { name: "Olive", hex: "#4a5a2a", images: ["products/logo-top-olive.jpg"] },
-    ], sizes: ['S', 'M', 'L'] },
-  { id: '04', name: "Outlier", category: "Sets", price: 60000,
+  { id: '04', name: "Outlier", category: "Sets", price: 80000,
     description: "Textured short-sleeve shirt and drawstring trouser set.",
     colours: [
       { name: "Blue", hex: "#1f3fa8", images: ["products/outlier-blue.jpg"] },
@@ -2338,7 +2338,7 @@ $('#year').textContent = new Date().getFullYear();
 if ($('#piece-count')) $('#piece-count').textContent =String(products.length).padStart(2, '0');
 
 /* ---- marquee ---- */
-const marqueeWords = [site.brand + '®', 'Est. 2024', site.city, 'Wear the crest', 'Heavyweight fabrics', 'Sets, tees and caps', 'Made in Lagos. Worn everywhere'];
+const marqueeWords = [site.brand + '™', 'Est. 2024', site.city, 'Wear the crest', 'Sets, tees and caps', 'Made in Lagos. Worn everywhere'];
 $('#marquee').innerHTML = [...marqueeWords, ...marqueeWords, ...marqueeWords].map((t) => `<span>${esc(t)} <i>✦</i></span>`).join('');
 
 /* ---- nav ---- */
@@ -2608,6 +2608,7 @@ if (heroImg && !reduceMotion) {
 /* filter chips */
 (() => {
   const cats = ['All', ...new Set(products.map((p) => p.category))];
+if (cats.includes('Logo Tops') && cats.includes('Tracksuits')) { cats.splice(cats.indexOf('Logo Tops'), 1); cats.splice(cats.indexOf('Tracksuits') + 1, 0, 'Logo Tops'); }
   const box = $('#filters');
   box.innerHTML = cats.map((c) => `<button type="button" class="chip ${c === 'All' ? 'is-active' : ''}" data-cat="${esc(c)}">${esc(c)}<small>${c === 'All' ? products.length : products.filter((p) => p.category === c).length}</small></button>`).join('');
   box.addEventListener('click', (e) => {
